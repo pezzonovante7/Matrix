@@ -1,0 +1,284 @@
+.theme-dark-cyber {
+  --bg-primary: #020204;
+  --bg-secondary: #08080f;
+  --bg-card: #040408;
+  --border-color: #00ff66;
+  --border-glow: rgba(0, 255, 102, 0.2);
+  --border-hover: #00ff66;
+  
+  --text-primary: #00ff66;
+  --text-secondary: #00cc52;
+  --text-muted: #006622;
+  
+  --primary: #00ff66;
+  --primary-glow: rgba(0, 255, 102, 0.15);
+  --secondary: #00e5ff;
+  --secondary-glow: rgba(0, 229, 255, 0.15);
+  --accent-cyan: #00e5ff;
+  --accent-emerald: #00ff66;
+  --accent-rose: #ff0055;
+  --accent-amber: #ffcc00;
+  color-scheme: dark;
+}
+
+.theme-light-cyber {
+  --bg-primary: #f5f9fc;
+  --bg-secondary: #e2ebf4;
+  --bg-card: #ffffff;
+  --border-color: #0088ff;
+  --border-glow: rgba(0, 136, 255, 0.15);
+  --border-hover: #ff6600;
+  
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  
+  --primary: #0088ff;
+  --primary-glow: rgba(0, 136, 255, 0.08);
+  --secondary: #00a3ff;
+  --secondary-glow: rgba(0, 163, 255, 0.08);
+  --accent-cyan: #00a3ff;
+  --accent-emerald: #00b359;
+  --accent-rose: #ff3366;
+  --accent-amber: #ff6600;
+  color-scheme: light;
+}
+
+.theme-light-cyber .scanlines {
+  background: radial-gradient(circle, rgba(0,0,0,0) 70%, rgba(0,0,0,0.1) 100%),
+              linear-gradient(rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.04) 50%);
+  background-size: 100% 100%, 100% 4px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace !important;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-glow);
+  border: 1px solid var(--border-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(0,0,0,0) 65%, rgba(0,0,0,0.35) 100%),
+              linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.12) 50%);
+  background-size: 100% 100%, 100% 4px;
+  z-index: 9999;
+  pointer-events: none;
+  animation: crt-flicker 0.2s infinite;
+}
+
+@keyframes crt-flicker {
+  0% { opacity: 0.99; }
+  50% { opacity: 1; }
+  100% { opacity: 0.99; }
+}
+
+@keyframes pcie-flow {
+  0% { left: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.pcie-particle {
+  position: absolute;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  animation: pcie-flow 1.5s infinite linear;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes ring-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.3); opacity: 0.3; }
+  100% { transform: scale(1.6); opacity: 0.0; }
+}
+
+.glass-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 0 10px var(--border-glow);
+  border-radius: 0px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-panel:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 15px var(--border-glow);
+}
+
+.glow-btn {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 10px 20px;
+  border-radius: 0px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  box-shadow: 0 0 8px var(--border-glow);
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.glow-btn:hover {
+  background: var(--primary-glow);
+  box-shadow: 0 0 15px var(--border-color);
+}
+
+.glow-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.sec-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px dashed var(--border-color);
+  padding: 10px 20px;
+  border-radius: 0px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.sec-btn:hover:not(:disabled) {
+  background: var(--primary-glow);
+  border-style: solid;
+}
+
+.sec-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.grid-cell {
+  border-radius: 0px !important;
+}
+
+@keyframes terminal-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.blink-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background-color: var(--text-primary);
+  animation: terminal-blink 1s step-end infinite;
+  vertical-align: middle;
+}
+
+@keyframes cell-glow-update {
+  0% {
+    transform: scale(1.15);
+    box-shadow: 0 0 20px var(--accent-emerald);
+    filter: brightness(1.3);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: none;
+    filter: none;
+  }
+}
+
+.cell-glow-update {
+  animation: cell-glow-update 0.4s ease-out;
+}
+
+@keyframes glint-sweep {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.glint-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.glint-effect::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: glint-sweep 1s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes cache-evict-flash {
+  0% {
+    background-color: rgba(244, 63, 94, 0.4);
+    box-shadow: 0 0 12px var(--accent-rose);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.cache-evicted {
+  animation: cache-evict-flash 0.5s ease-out;
+}
+
